@@ -1,0 +1,21 @@
+{
+  "name": "cr2-test-agent",
+  "version": "1.0.0",
+  "description": "Figma CR2 -> e2e test cases (LLM) -> compare with Jama export",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "generate": "node src/index.js --generate-only",
+    "compare": "node src/index.js --skip-generate"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "pdfjs-dist": "^4.10.38",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
