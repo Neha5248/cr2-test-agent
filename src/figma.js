@@ -4,8 +4,21 @@ import path from "node:path";
 const API = "https://api.figma.com/v1";
 const headers = () => ({ "X-Figma-Token": process.env.FIGMA_TOKEN });
 
-async function getJson(url) {
+const MAX_WAIT_S = 60;
+
+async function getJson(url, attempt = 0) {
   const res = await fetch(url, { headers: headers() });
+  if (res.status === 429) {
+    // Figma's Retry-After can be hours on low-tier seats; only wait when it is short.
+    const wait = Number(res.headers.get("retry-after"));
+    if (wait > 0 && wait <= MAX_WAIT_S && attempt < 3) {
+      console.warn(`  Figma rate limit, retrying in ${wait}s...`);
+      await new Promise((r) => setTimeout(r, wait * 1000));
+      return getJson(url, attempt + 1);
+    }
+    const when = wait ? `${Math.ceil(wait / 60)} min (~${(wait / 3600).toFixed(1)} h)` : "an unknown time";
+    throw new Error(`Figma rate limit exceeded; retry allowed in ${when}. Use "npm start -- --pdf CR2.pdf" to skip the Figma API.`);
+  }
   if (!res.ok) throw new Error(`Figma ${res.status}: ${await res.text()}`);
   return res.json();
 }

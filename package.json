@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node src/index.js",
     "generate": "node src/index.js --generate-only",
-    "compare": "node src/index.js --skip-generate"
+    "compare": "node src/index.js --skip-generate",
+    "ui": "node src/ui.js",
+    "ui:export": "node src/ui.js --export"
   },
   "engines": {
     "node": ">=18"

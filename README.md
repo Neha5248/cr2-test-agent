@@ -14,5 +14,8 @@ Figma CR2 -> LLM-generated e2e tests -> compared with Jama export -> Excel gap r
 - `npm run generate` only exports Figma and generates tests (`out/generated_tests.json`)
 - `npm run compare` reuses cached generated tests and only runs the comparison
 
+- `npm run ui` opens a web app at http://localhost:3000: pick a Figma PDF (or use the configured Figma file) and a Jama export, press Run analysis, watch progress and see results
+- `npm run ui:export` writes `out/report.html`, one self-contained file to share with non-technical people
+
 Output: `out/coverage_report.xlsx` with Summary, Coverage, and "Jama - no design match" sheets.
 Always have a human review the "missing" and "possibly obsolete" lists before changing Jama.
